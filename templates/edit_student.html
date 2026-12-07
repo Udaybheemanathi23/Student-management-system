@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Student - Student Portal</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <h2>Student Portal</h2>
+
+        <nav>
+            <a href="{{ url_for('home') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('home') }}#add-student">
+                Add Student
+            </a>
+
+            <a href="{{ url_for('home') }}#students">
+                Student List
+            </a>
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <h1>Edit Student Details</h1>
+            <p>Update the selected student's information.</p>
+        </header>
+
+
+        <section class="student-section">
+
+            <h2>Update Student Information</h2>
+
+            <form method="POST"
+                  action="{{ url_for('edit_student', student_id=student.id) }}"
+                  class="student-form">
+
+                <div>
+                    <label>Student ID</label>
+
+                    <input type="text"
+                           value="{{ student.id }}"
+                           disabled>
+                </div>
+
+                <div>
+                    <label>Student Name</label>
+
+                    <input type="text"
+                           name="name"
+                           value="{{ student.name }}"
+                           required>
+                </div>
+
+                <div>
+                    <label>Email Address</label>
+
+                    <input type="email"
+                           name="email"
+                           value="{{ student.email }}"
+                           required>
+                </div>
+
+                <div>
+                    <label>Course</label>
+
+                    <input type="text"
+                           name="course"
+                           value="{{ student.course }}"
+                           required>
+                </div>
+
+                <button type="submit" class="add-btn">
+                    Update Student
+                </button>
+
+                <a href="{{ url_for('home') }}"
+                   class="back-btn">
+                    Back to Dashboard
+                </a>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
