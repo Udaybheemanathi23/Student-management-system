@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>StudentHub</h2>
+
+        <nav>
+            <a href="/" class="active">Dashboard</a>
+            <a href="#students">Students</a>
+            <a href="#add-student">Add Student</a>
+            <a href="#reports">Reports</a>
+        </nav>
+    </div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to Student Management System</p>
+            </div>
+        </header>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>Total Students</h3>
+                <h2>{{ students|length }}</h2>
+                <p>Registered students</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Active Students</h3>
+                <h2>{{ students|length }}</h2>
+                <p>Currently active</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Courses</h3>
+                <h2>{{ students|map(attribute='course')|unique|list|length }}</h2>
+                <p>Different courses represented</p>
+            </div>
+
+        </section>
+
+        <section class="student-section" id="add-student">
+            <h2>Add New Student</h2>
+
+            <form action="{{ url_for('add_student') }}" method="POST"
+                  class="student-form">
+
+                <div>
+                    <label for="name">Student Name</label>
+                    <input type="text" id="name" name="name"
+                           placeholder="Enter student name" required>
+                </div>
+
+                <div>
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="Enter email address" required>
+                </div>
+
+                <div>
+                    <label for="course">Course</label>
+                    <input type="text" id="course" name="course"
+                           placeholder="Enter course name" required>
+                </div>
+
+                <button type="submit" class="add-btn">Add Student</button>
+
+            </form>
+        </section>
+
+        <section class="student-section" id="students">
+            <h2>Student List</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Course</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student.id }}</td>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.email }}</td>
+                        <td>{{ student.course }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4">No students added yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+</body>
+</html>
